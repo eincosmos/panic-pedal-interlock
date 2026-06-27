@@ -1,14 +1,12 @@
 # BRAHMA
-### Bare-metal Reactive Automotive Hardware Monitor & Actuator
+### Bare metal Reactive Automotive Hardware Monitor & Actuator
 #### Panic Pedal Misapplication Interlock System
-
-> *"The SCRAM fires first. The NPU confirms afterward."*
 
 ---
 
 ## The Problem
 
-Panic pedal misapplication — a driver slamming the accelerator instead of the brake — kills people. In 2–8% of cases among elderly and inexperienced drivers, the neuromuscular panic response sends a foot to the wrong pedal. The throttle command is executed in **under 200ms** — before AEB radar fires, before camera inference completes, before any existing safety system reacts.
+Panic pedal misapplication  a driver slamming the accelerator instead of the brake kills people. In 2–8% of cases among elderly and inexperienced drivers, the neuromuscular panic response sends a foot to the wrong pedal. The throttle command is executed in **under 200ms** before AEB radar fires, before camera inference completes, before any existing safety system reacts.
 
 Every production safety system (AEB, traction control, driver monitoring) monitors **vehicle state downstream of the causal event**. By the time they react, the car is already accelerating.
 
@@ -103,7 +101,7 @@ Follow `hardware/wiring_guide.md`:
 # Board: Arduino UNO Q
 # Port: your COM port
 # Flash: firmware/scram_controller/brahma_scram.ino
-# Open Serial Monitor @ 115200 — wait for "BRAHMA:READY"
+# Open Serial Monitor @ 115200  wait for "BRAHMA:READY"
 ```
 
 ### Step 3 — Flash PWM Simulator (Node 2 — second Arduino)
@@ -126,7 +124,7 @@ python train_classifier.py
 ```bash
 cd npu_node
 pip install pyserial aiohttp websockets
-# Edit brahma_npu_node.py — set UART_PORT to your COM port
+# Edit brahma_npu_node.py set UART_PORT to your COM port
 python brahma_npu_node.py
 # You should see: "[BRAHMA NPU NODE] Listening for SCRAM events..."
 ```
@@ -150,7 +148,7 @@ npx react-native run-android
 
 ---
 
-## Demo Script (Hackathon Table)
+## Demo Script
 
 **Setup:**
 - Oscilloscope Ch1 → PWM signal before relay
@@ -158,14 +156,14 @@ npx react-native run-android
 - Trigger on Ch2 falling edge
 
 **Demonstrate false alarm immunity first:**
-1. Without pressing brake — slam accelerator rapidly
+1. Without pressing brake slam accelerator rapidly
 2. Point to oscilloscope: Ch2 unchanged (SCRAM did NOT fire)
 3. Explain: Condition 2 (brake recency) was false → AND gate blocked
 
 **Demonstrate SCRAM:**
 1. Press brake FSR firmly for 1 second
 2. While holding brake, rapidly slam accelerator + left TTP223 sensor
-3. Oscilloscope Ch2 flatlines — relay cut in <50ms
+3. Oscilloscope Ch2 flatlines  relay cut in <50ms
 4. Show mobile app: red alert overlay with NPU probability
 5. Show NPU terminal: latency reading (<20ms)
 6. Wait 2s for auto-release or tap mobile override
@@ -188,7 +186,7 @@ npx react-native run-android
 
 ## Hackathon Notes
 
-- Prototype uses FSR402 polymer sensors — expect <2% drift at demo temperatures
+- Prototype uses FSR402 polymer sensors  expect <2% drift at demo temperatures
 - Run calibration once before demo, not during
 - If NPU node crashes: SCRAM auto-releases after 2s (safe default)
 - G3MB-202P requires 5V logic — do not sub with 3.3V MCU without level shifting
@@ -210,6 +208,6 @@ npx react-native run-android
 
 ## Team
 
-Built for [Hackathon Name] 2025.
+Built for safety.
 
 *Inspired by nuclear reactor SCRAM systems — because the reactor doesn't wait for a meltdown indicator to pull the rods.*
