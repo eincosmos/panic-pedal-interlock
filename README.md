@@ -205,9 +205,4 @@ npx react-native run-android
 | Certification | None | ISO 26262 ASIL-D, ISO 21434 |
 
 ---
-
-## Team
-
-Built for safety.
-
 *Inspired by nuclear reactor SCRAM systems — because the reactor doesn't wait for a meltdown indicator to pull the rods.*
